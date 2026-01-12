@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarVerse — Cars & Brands</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">CarVerse</div>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#brands">Car Brands</a>
+      <a href="#models">Latest Models</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Discover the world of cars</h1>
+        <p>Explore iconic brands, compare the latest models, and share your driving experiences.</p>
+        <div class="hero-actions">
+          <a href="#brands" class="btn primary">Browse Brands</a>
+          <a href="#models" class="btn">See Latest Models</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"></div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="search-filter">
+      <div class="container">
+        <input id="searchInput" type="text" placeholder="Search brands or models..." />
+        <select id="typeFilter">
+          <option value="">All types</option>
+          <option value="Sedan">Sedan</option>
+          <option value="SUV">SUV</option>
+          <option value="Electric">Electric</option>
+          <option value="Sports">Sports</option>
+        </select>
+        <select id="priceFilter">
+          <option value="">All prices</option>
+          <option value="under40">Under $40k</option>
+          <option value="40to80">$40k–$80k</option>
+          <option value="over80">Over $80k</option>
+        </select>
+        <button id="clearFilters" class="btn">Clear</button>
+      </div>
+    </section>
+
+    <!-- Brands -->
+    <section id="brands" class="section">
+      <div class="container">
+        <h2>Car brands</h2>
+        <p class="section-sub">Tap a brand to see its story and flagship models.</p>
+        <div id="brandGrid" class="grid brands"></div>
+      </div>
+    </section>
+
+    <!-- Models -->
+    <section id="models" class="section alt">
+      <div class="container">
+        <h2>Latest models</h2>
+        <p class="section-sub">Trending cars with specs and quick comparisons.</p>
+        <div id="modelGrid" class="grid models"></div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <h2>Community reviews</h2>
+        <p class="section-sub">Read and share your thoughts about different car models.</p>
+
+        <div id="reviewsList" class="reviews-list"></div>
+
+        <form id="reviewForm" class="review-form">
+          <h3>Write a review</h3>
+          <label>
+            Model
+            <input type="text" id="reviewModel" placeholder="e.g., Tesla Model 3" required />
+          </label>
+          <label>
+            Rating
+            <select id="reviewRating" required>
+              <option value="">Select</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            </select>
+          </label>
+          <label>
+            Your review
+            <textarea id="reviewText" rows="4" placeholder="What did you like or dislike?" required></textarea>
+          </label>
+          <button type="submit" class="btn primary">Submit review</button>
+          <p id="reviewMsg" class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="section-sub">Questions, suggestions, or collaboration ideas? Say hello.</p>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks! We’ll get back to you soon.');">
+          <label>
+            Name
+            <input type="text" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Message
+            <textarea rows="4" placeholder="Tell us what’s on your mind" required></textarea>
+          </label>
+          <button class="btn primary">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">CarVerse</div>
+        <p>Clean, modern insights into cars and their brands—built for enthusiasts and curious minds.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#brands">Brands</a></li>
+          <li><a href="#models">Models</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#" aria-disabled="true">Instagram</a></li>
+          <li><a href="#" aria-disabled="true">YouTube</a></li>
+          <li><a href="#" aria-disabled="true">Twitter/X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container copyright">
+      © <span id="year"></span> CarVerse. All rights reserved.
+    </div>
+  </footer>
+
+  <div id="brandModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
